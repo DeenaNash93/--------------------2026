@@ -24,6 +24,14 @@ app.set("view engine", "ejs");
 app.set('views', path.join(__dirname, "./views"));
 //מגדיר שימוש במנוע התבניות EJS ונתיב לתיקיית התצוגות.
 
+app.use(express.static(path.join(__dirname, 'public')));
+
+const indexRouter = require('./Routers/index');
+app.use('/', indexRouter);
+
+
+app.get('/login', (req, res) => res.send('דף כניסת משתמש (זמני)'));
+app.get('/admin/login', (req, res) => res.send('דף כניסת מנהל (זמני)'));
 
 global.addSlashes    = require('slashes').addSlashes;
 global.stripSlashes  = require('slashes').stripSlashes;
@@ -37,3 +45,7 @@ app.listen(port, () => {
     console.log(`Now listening on port http://localhost:${port}`);
 });
 //מפעיל את השרת בפועל
+
+
+
+
